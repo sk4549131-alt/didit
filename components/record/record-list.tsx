@@ -3,13 +3,13 @@ import { Dispatch, SetStateAction } from "react"
 import { type RecordYear, RecordType } from '@/app/types/record';
 
 type Props = {
-    records: RecordType[],
+    items: RecordType[],
     setRecords: Dispatch<SetStateAction<RecordYear>>,
     dateKey: { y: string, m: string, d: string },
 }
 
-export default function RecodeList({ records, setRecords , dateKey} : Props) {
-    function removeList(id: string) {
+export default function RecordList({ items, setRecords , dateKey} : Props) {
+    function removeRecord(id: string) {
         const { y, m, d } = dateKey;
 
         setRecords(prev => ({
@@ -18,7 +18,7 @@ export default function RecodeList({ records, setRecords , dateKey} : Props) {
                 ...prev[y],
                 [m]: {
                     ...prev[y]?.[m],
-                    [d]: (prev[y]?.[m]?.[d] ?? []).filter(data => data.id !== id),
+                    [d]: (prev[y]?.[m]?.[d] ?? []).filter(item => item.id !== id),
                 },
             },
         }));
@@ -28,10 +28,10 @@ export default function RecodeList({ records, setRecords , dateKey} : Props) {
         <div className="border-t border-line p-8">
             <div className="flex items-center justify-between">
                 <h2 className="text-lg font-bold">내가 해낸 일</h2>
-                <span className="text-[13px] text-muted">총 {Object(records).length}개</span>
+                <span className="text-[13px] text-muted">총 {Object(items).length}개</span>
             </div>
             <ul className="mt-6 flex flex-col gap-7">
-                {records.map(r => (
+                {items.map(r => (
                     <li key={r.id} className="group flex items-center gap-5 px-2">
                         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
@@ -45,7 +45,7 @@ export default function RecodeList({ records, setRecords , dateKey} : Props) {
                                 {r.category}
                             </p>
                         </div>
-                        <button className="text-[13px] text-muted opacity-0 transition-opacity group-hover:opacity-100" onClick={() => removeList(r.id)}>
+                        <button className="text-[13px] text-muted opacity-0 transition-opacity group-hover:opacity-100" onClick={() => removeRecord(r.id)}>
                             삭제
                         </button>
                     </li>

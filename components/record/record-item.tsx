@@ -1,6 +1,6 @@
 
 
-export default function RecodeItem() {
+export default function RecordItem() {
     return (
         <div className="p-8">
             <label htmlFor="record" className="text-[15px] font-bold">방금 무엇을 해냈나요?</label>

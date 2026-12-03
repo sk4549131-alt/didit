@@ -2,10 +2,10 @@ import { ChangeEvent, Dispatch, SetStateAction } from "react"
 
 type Props = {
     list: string[],
-    setForm: Dispatch<SetStateAction<RecodeFormValues>>
+    setForm: Dispatch<SetStateAction<RecordFormValues>>
 }
 
-type RecodeFormValues = {
+type RecordFormValues = {
     title: string, 
     category: string
 }
