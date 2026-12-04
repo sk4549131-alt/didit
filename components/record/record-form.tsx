@@ -2,9 +2,9 @@
 
 import Select from "@/components/ui/select";
 import RecordList from "@/components/record/record-list";
-import { useState, useEffect, Dispatch, SetStateAction } from "react";
+import { useState, Dispatch, SetStateAction } from "react";
 import { dateFormat } from "@/app/utils/date";
-import { type RecordYear, EMPTY_DAY, DateKey} from '@/app/types/record';
+import { type RecordYear, DateKey} from '@/app/types/record';
 // utils
 import { updateDay } from '@/app/utils/recordUtils'
 
@@ -17,21 +17,7 @@ type Props = {
 
 export default function RecordForm({ dateKey, isPast, records,  setRecords} : Props) {
     const [form, setForm] = useState({ title: '', category: '일상' });
-    const [loaded, setLoaded] = useState(false);
     const dayRecords = records[dateKey.y]?.[dateKey.m]?.[dateKey.d]?.items ?? [];
-
-    useEffect(() => {
-        // localStorage에서 불러오기
-        console.log("load effect", performance.now());
-        const raw = localStorage.getItem('items');
-        if (raw) setRecords(JSON.parse(raw));
-        setLoaded(true);
-    }, []);
-
-    useEffect(() => {
-        console.log("save effect", { loaded, count: Object.keys(records).length });
-        if (loaded) localStorage.setItem("items", JSON.stringify(records));
-    }, [records, loaded]);
 
     function addRecord() {
         if (form?.title.trim() !== '') {

@@ -7,13 +7,16 @@ import RecordForm from "@/components/record/record-form";
 import Header from "@/components/ui/header";
 // utils
 import { updateDay } from '@/app/utils/recordUtils'
+// hook
+import { useRecords } from '@/app/hook/useRecords'
 // type
-import { type RecordYear, MoodId, MOODS, type DateKey, EMPTY_DAY } from '@/app/types/record';
+import { MoodId, MOODS, type DateKey, EMPTY_DAY } from '@/app/types/record';
 import { dateFormat } from "@/app/utils/date";
 
 export default function Page() {
     const [date, setDate] = useState(new Date());
-    const [records, setRecords] = useState<RecordYear>({});
+    const { records, setRecords } = useRecords();
+    
     const key: DateKey = {
         y: dateFormat(date, 'yyyy'),
         m: dateFormat(date, 'MM'),
