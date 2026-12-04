@@ -1,27 +1,21 @@
 import { Dispatch, SetStateAction } from "react"
+// utils
+import { updateDay } from '@/app/utils/recordUtils'
 // type
-import { type RecordYear, RecordType } from '@/app/types/record';
+import { type RecordYear, RecordType, type DateKey } from '@/app/types/record';
 
 type Props = {
     items: RecordType[],
     setRecords: Dispatch<SetStateAction<RecordYear>>,
-    dateKey: { y: string, m: string, d: string },
+    dateKey: DateKey,
 }
 
 export default function RecordList({ items, setRecords , dateKey} : Props) {
     function removeRecord(id: string) {
-        const { y, m, d } = dateKey;
 
-        setRecords(prev => ({
-            ...prev,
-            [y]: {
-                ...prev[y],
-                [m]: {
-                    ...prev[y]?.[m],
-                    [d]: (prev[y]?.[m]?.[d] ?? []).filter(item => item.id !== id),
-                },
-            },
-        }));
+        updateDay({ setRecords, key: dateKey, update: day => ({
+            items: day.items.filter(item => item.id !== id)
+        })});
     }
 
     return (

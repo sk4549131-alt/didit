@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { atToday} from "@/app/utils/date"
 // Components
 import RecordForm from "@/components/record/record-form";
@@ -8,18 +8,18 @@ import Header from "@/components/ui/header";
 // utils
 import { updateDay } from '@/app/utils/recordUtils'
 // type
-import { type RecordYear, MoodId, MOODS, type DateKey } from '@/app/types/record';
+import { type RecordYear, MoodId, MOODS, type DateKey, EMPTY_DAY } from '@/app/types/record';
 import { dateFormat } from "@/app/utils/date";
 
 export default function Page() {
     const [date, setDate] = useState(new Date());
     const [records, setRecords] = useState<RecordYear>({});
-
     const key: DateKey = {
         y: dateFormat(date, 'yyyy'),
         m: dateFormat(date, 'MM'),
         d: dateFormat(date, 'dd'),
     };
+    const dayEntry = records[key.y]?.[key.m]?.[key.d] ?? EMPTY_DAY;
 
     function changeNote(e: React.ChangeEvent<HTMLTextAreaElement>) {
         updateDay({ setRecords, key, update: () => ({
@@ -28,8 +28,8 @@ export default function Page() {
     }
 
     function changeMood(id: MoodId) {
-          updateDay({ setRecords, key, update: () => ({
-            mood: id ?? null
+        updateDay({ setRecords, key, update: day => ({
+            mood: day.mood === id ? null : id
         })});
     }
 
@@ -47,6 +47,7 @@ export default function Page() {
                     <p className="text-[13px] font-bold tracking-[0.18em] text-brand">TODAY&apos;S NOTE</p>
                     <h3 className="mt-4 text-xl font-bold">오늘의 나에게 한마디</h3>
                     <textarea
+                        value={dayEntry.note}
                         onChange={changeNote}
                         placeholder="오늘 가장 기억하고 싶은 순간을 남겨보세요."
                         className="mt-5 h-[120px] w-full resize-none rounded-2xl bg-white/80 p-5 text-[15px] outline-none placeholder:text-muted/70"
@@ -61,7 +62,7 @@ export default function Page() {
                                 onClick={() => changeMood(id)}
                                 key={id}
                                 className={`rounded-full px-5 py-3 text-[15px] ${
-                                    id ? 'bg-brand font-medium text-white' : 'bg-white/80 hover:bg-white'
+                                    dayEntry.mood === id ? 'bg-brand font-medium text-white' : 'bg-white/80 hover:bg-white'
                                 }`}
                             >
                                 {label}
