@@ -1,14 +1,14 @@
-import { useEffect, useState } from "react";
-import { type RecordYear } from '@/app/types/record';
+import { useEffect, useReducer, useState } from "react";
+import { recordReducer } from '@/app/utils/recordUtils';
 
 export function useRecords() {
     const [loaded, setLoaded] = useState(false);
-    const [records, setRecords] = useState<RecordYear>({});
+    const [records, dispatch] = useReducer(recordReducer, {});
 
     useEffect(() => {
         // localStorage에서 불러오기
         const raw = localStorage.getItem('items');
-        if (raw) setRecords(JSON.parse(raw));
+        if (raw) dispatch({ type: 'load', records: JSON.parse(raw) });
         setLoaded(true);
     }, []);
 
@@ -17,5 +17,5 @@ export function useRecords() {
         if (loaded) localStorage.setItem('items', JSON.stringify(records));
     }, [records, loaded]);
 
-    return { records, setRecords };
+    return { records, dispatch };
 }

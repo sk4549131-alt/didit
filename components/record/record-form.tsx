@@ -2,20 +2,20 @@
 
 import Select from "@/components/ui/select";
 import RecordList from "@/components/record/record-list";
-import { useState, Dispatch, SetStateAction } from "react";
+import { useState, Dispatch } from "react";
 import { dateFormat } from "@/app/utils/date";
 import { type RecordYear, DateKey} from '@/app/types/record';
 // utils
-import { updateDay } from '@/app/utils/recordUtils'
+import { type RecordAction } from '@/app/utils/recordUtils'
 
 type Props = {
     dateKey: DateKey,
     isPast: boolean
     records: RecordYear,
-    setRecords: Dispatch<SetStateAction<RecordYear>>
+    dispatch: Dispatch<RecordAction>
 }
 
-export default function RecordForm({ dateKey, isPast, records,  setRecords} : Props) {
+export default function RecordForm({ dateKey, isPast, records, dispatch } : Props) {
     const [form, setForm] = useState({ title: '', category: '일상' });
     const dayRecords = records[dateKey.y]?.[dateKey.m]?.[dateKey.d]?.items ?? [];
 
@@ -28,7 +28,7 @@ export default function RecordForm({ dateKey, isPast, records,  setRecords} : Pr
                 category: form.category
             }
             
-            updateDay({ setRecords, key: dateKey, update: day => ({ items: [...day.items, newItem] }) });
+            dispatch({ type: 'addItem', key: dateKey, item: newItem });
             setForm({ title: '', category: '일상' });
         }
     }
@@ -89,7 +89,7 @@ export default function RecordForm({ dateKey, isPast, records,  setRecords} : Pr
             }
             
             { /* 리스트 */}
-            <RecordList items={dayRecords} setRecords={setRecords} dateKey={dateKey} />
+            <RecordList items={dayRecords} dispatch={dispatch} dateKey={dateKey} />
         </section>
         </>
     )

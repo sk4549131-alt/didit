@@ -5,8 +5,6 @@ import { atToday} from "@/app/utils/date"
 // Components
 import RecordForm from "@/components/record/record-form";
 import Header from "@/components/ui/header";
-// utils
-import { updateDay } from '@/app/utils/recordUtils'
 // hook
 import { useRecords } from '@/app/hook/useRecords'
 // type
@@ -15,7 +13,7 @@ import { dateFormat } from "@/app/utils/date";
 
 export default function Page() {
     const [date, setDate] = useState(new Date());
-    const { records, setRecords } = useRecords();
+    const { records, dispatch } = useRecords();
     
     const key: DateKey = {
         y: dateFormat(date, 'yyyy'),
@@ -25,15 +23,11 @@ export default function Page() {
     const dayEntry = records[key.y]?.[key.m]?.[key.d] ?? EMPTY_DAY;
 
     function changeNote(e: React.ChangeEvent<HTMLTextAreaElement>) {
-        updateDay({ setRecords, key, update: () => ({
-            note: e.target.value
-        })});
+        dispatch({ type: 'setNote', key, note: e.target.value });
     }
 
     function changeMood(id: MoodId) {
-        updateDay({ setRecords, key, update: day => ({
-            mood: day.mood === id ? null : id
-        })});
+        dispatch({ type: 'setMood', key, mood: id });
     }
 
     return (
@@ -43,7 +37,7 @@ export default function Page() {
 
         <div className="mx-auto flex w-full max-w-[1100px] flex-col gap-10 px-14 pb-16 pt-14">
             { /* 사용자 입력 */}
-            <RecordForm dateKey={key} isPast={!atToday(date)} records={records} setRecords={setRecords} />
+            <RecordForm dateKey={key} isPast={!atToday(date)} records={records} dispatch={dispatch} />
 
             <section className="grid grid-cols-1 gap-6 md:grid-cols-2">
                 <div className="rounded-[28px] border border-brand/10 bg-brand-soft/70 p-8">
