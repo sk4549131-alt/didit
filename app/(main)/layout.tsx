@@ -1,5 +1,6 @@
 import React from "react";
 import SideBar from "@/components/layout/sidebar";
+import { RecordsProvider } from "../hook/recordsContext";
 
 export default function MainLayout({
     children
@@ -13,7 +14,9 @@ export default function MainLayout({
             </aside>
             <div className="flex min-w-0 flex-1 flex-col">
                 <main className="flex-1">
-                    {children}
+                    <RecordsProvider>
+                        {children}
+                    </RecordsProvider>
                 </main>
             </div>
         </div>

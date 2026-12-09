@@ -1,4 +1,4 @@
-import { format, subDays, addDays, isToday } from 'date-fns';
+import { format, subDays, addDays, isToday, parse, isValid } from 'date-fns';
 import { ko } from 'date-fns/locale';
 
 type DateParts = {
@@ -35,7 +35,21 @@ function atToday(date: Date) : boolean {
     return isToday(date);
 }
 
+// URL용 날짜 문자열 (2026-12-05)
+function toDateParam(date: Date) : string {
+    return format(date, 'yyyy-MM-dd');
+}
+
+// URL의 ?date= 값을 Date로 (없거나 이상하면 오늘)
+function parseDateParam(value: string | string[] | undefined) : Date {
+    if (typeof value !== 'string') return new Date();
+    const date = parse(value, 'yyyy-MM-dd', new Date());
+    return isValid(date) ? date : new Date();
+}
+
 export {
+    toDateParam,
+    parseDateParam,
     dateParts,
     dateFormat,
     subDate,

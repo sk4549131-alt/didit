@@ -1,5 +1,6 @@
 import { useEffect, useReducer, useState } from "react";
 import { recordReducer } from '@/app/utils/recordUtils';
+import { RecordYearSchema } from '@/app/types/record';
 
 export function useRecords() {
     const [loaded, setLoaded] = useState(false);
@@ -8,7 +9,16 @@ export function useRecords() {
     useEffect(() => {
         // localStorage에서 불러오기
         const raw = localStorage.getItem('items');
-        if (raw) dispatch({ type: 'load', records: JSON.parse(raw) });
+        if (raw) {
+            const result = RecordYearSchema.safeParse(JSON.parse(raw));
+
+            if (result.success) {
+                dispatch({ type: 'load', records: result.data });
+            } else {
+                console.warn('저장된 기록 형식이 맞지 않아 무시합니다', result.error);
+            }
+        } 
+
         setLoaded(true);
     }, []);
 

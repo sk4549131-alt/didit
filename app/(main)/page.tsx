@@ -1,19 +1,24 @@
 "use client"
 
-import { useState } from "react";
-import { atToday} from "@/app/utils/date"
+import { use } from "react";
+import { atToday, parseDateParam } from "@/app/utils/date"
 // Components
 import RecordForm from "@/components/record/record-form";
 import Header from "@/components/ui/header";
 // hook
-import { useRecords } from '@/app/hook/useRecords'
+import { useRecordsContext } from '@/app/hook/recordsContext'
 // type
 import { MoodId, MOODS, type DateKey, EMPTY_DAY } from '@/app/types/record';
 import { dateFormat } from "@/app/utils/date";
 
-export default function Page() {
-    const [date, setDate] = useState(new Date());
-    const { records, dispatch } = useRecords();
+type Props = {
+    searchParams: Promise<{ [key: string]: string | string[] | undefined }>
+}
+
+export default function Page({ searchParams }: Props) {
+    // URL의 ?date= 에서 날짜 계산 (없으면 오늘)
+    const date = parseDateParam(use(searchParams).date);
+    const { records, dispatch } = useRecordsContext();
     
     const key: DateKey = {
         y: dateFormat(date, 'yyyy'),
@@ -33,7 +38,7 @@ export default function Page() {
     return (
         <>
         { /* 헤더 */}
-        <Header date={date} setDate={setDate} />
+        <Header date={date} />
 
         <div className="mx-auto flex w-full max-w-[1100px] flex-col gap-10 px-14 pb-16 pt-14">
             { /* 사용자 입력 */}
