@@ -30,10 +30,6 @@ const data: SidebarItem[] = [
         id: 2, title: '한눈에 보기', url: '/calendar',
         icon: <svg {...iconProps}><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>,
     },
-    {
-        id: 3, title: '나의 기록함', url: '/save',
-        icon: <svg {...iconProps}><rect x="3" y="3" width="18" height="5" rx="1" /><path d="M5 8v12h14V8M10 12h4" /></svg>,
-    },
 ];
 
 export default function Sidebar() {

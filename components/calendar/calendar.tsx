@@ -1,8 +1,5 @@
-"use client"
-
-import { useState, useMemo } from "react";
+import { useState, useMemo, Dispatch, SetStateAction } from "react";
 import { eachDayOfInterval, startOfMonth, endOfMonth, startOfWeek, endOfWeek, isSameMonth, isSameDay, addMonths, subMonths } from 'date-fns';
-import { useRecordsContext } from "@/app/hook/recordsContext";
 import { type RecordYear } from "@/app/types/record";
 import { getDay } from '@/app/utils/recordUtils';
 import { toDateKey, toDateParam, dateFormat } from '@/app/utils/date';
@@ -61,11 +58,13 @@ function DayRecord({ records, selectedDate }: DayRecordProps) {
         </div>
     );
 }
+type Porps = {
+    records: RecordYear,
+    month: Date,
+    setMonth: Dispatch<SetStateAction<Date>>
+}
 
-export default function Calendar() {
-    const { records } = useRecordsContext();
-    // 보고 있는 달
-    const [month, setMonth] = useState(new Date());
+export default function Calendar({records, month, setMonth}: Porps) {
     // 클릭해서 선택한 날
     const [selectedDate, setSelectedDate] = useState<Date | null>(null);
     // 달력 칸: 첫 주 일요일 ~ 마지막 주 토요일 (앞뒤 달 날짜 포함)
