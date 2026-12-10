@@ -1,4 +1,5 @@
 import { format, subDays, addDays, isToday, parse, isValid } from 'date-fns';
+import { type DateKey } from '@/app/types/record';
 import { ko } from 'date-fns/locale';
 
 type DateParts = {
@@ -7,6 +8,14 @@ type DateParts = {
     day: number;
     weekday: string;
 };
+
+export function toDateKey(date: Date): DateKey {
+    return {
+        y: format(date, 'yyyy'),
+        m: format(date, 'MM'),
+        d: format(date, 'dd'),
+    };
+}
 
 // Date 분리
 function dateParts(date: Date) : DateParts{

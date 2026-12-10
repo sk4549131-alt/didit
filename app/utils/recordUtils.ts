@@ -1,4 +1,4 @@
-import { type RecordYear, type DateKey, type DayEntry, type RecordType, type MoodId, EMPTY_DAY } from '@/app/types/record';
+import { type RecordYear, type DateKey, type DayEntry, type RecordType, type MoodId, EMPTY_DAY, RecordMonth } from '@/app/types/record';
 
 export type RecordAction =
     | { type: 'load';       records: RecordYear }
@@ -6,9 +6,8 @@ export type RecordAction =
     | { type: 'removeItem'; key: DateKey; id: string }
     | { type: 'setNote';    key: DateKey; note: string }
     | { type: 'setMood';    key: DateKey; mood: MoodId };
-
 // 그날 데이터 꺼내기 (없으면 기본값)
-function getDay(records: RecordYear, { y, m, d }: DateKey): DayEntry {
+export function getDay(records: RecordYear, { y, m, d }: DateKey): DayEntry {
     return records[y]?.[m]?.[d] ?? EMPTY_DAY;
 }
 

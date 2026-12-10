@@ -30,6 +30,7 @@ export const RecordYearSchema = z.record(z.string(), RecordMonthSchema);
 
 export type DayEntry = z.infer<typeof DayEntrySchema>;
 export type RecordType = z.infer<typeof RecordSchema>;
+export type RecordMonth  = z.infer<typeof RecordMonthSchema>;
 export type RecordYear  = z.infer<typeof RecordYearSchema>;
 export type DateKey = { y: string; m: string; d: string };
 export const EMPTY_DAY: DayEntry = { items: [], note: '', mood: null };
