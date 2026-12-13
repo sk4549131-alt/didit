@@ -5,7 +5,7 @@ import { useRecords } from "@/app/hook/useRecords";
 import { type RecordYear } from "@/app/types/record";
 import { type RecordAction } from "@/app/utils/recordUtils";
 
-export type RecordsContextValue = {
+type RecordsContextValue = {
     records: RecordYear;
     dispatch: Dispatch<RecordAction>;
 };

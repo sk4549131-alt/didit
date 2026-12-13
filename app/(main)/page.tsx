@@ -1,15 +1,15 @@
 "use client"
 
 import { use } from "react";
-import { atToday, parseDateParam } from "@/app/utils/date"
+import { atToday, parseDateParam, toDateKey, toDateParam } from "@/app/utils/date"
+import { getDay } from '@/app/utils/recordUtils';
 // Components
 import RecordForm from "@/components/record/record-form";
 import Header from "@/components/ui/header";
 // hook
 import { useRecordsContext } from '@/app/hook/recordsContext'
 // type
-import { MoodId, MOODS, type DateKey, EMPTY_DAY } from '@/app/types/record';
-import { dateFormat } from "@/app/utils/date";
+import { type MoodId, MOODS } from '@/app/types/record';
 
 type Props = {
     searchParams: Promise<{ [key: string]: string | string[] | undefined }>
@@ -20,12 +20,8 @@ export default function Page({ searchParams }: Props) {
     const date = parseDateParam(use(searchParams).date);
     const { records, dispatch } = useRecordsContext();
     
-    const key: DateKey = {
-        y: dateFormat(date, 'yyyy'),
-        m: dateFormat(date, 'MM'),
-        d: dateFormat(date, 'dd'),
-    };
-    const dayEntry = records[key.y]?.[key.m]?.[key.d] ?? EMPTY_DAY;
+    const key = toDateKey(date);
+    const dayEntry = getDay(records, key);
 
     function changeNote(e: React.ChangeEvent<HTMLTextAreaElement>) {
         dispatch({ type: 'setNote', key, note: e.target.value });
@@ -42,7 +38,8 @@ export default function Page({ searchParams }: Props) {
 
         <div className="mx-auto flex w-full max-w-[1100px] flex-col gap-10 px-14 pb-16 pt-14">
             { /* 사용자 입력 */}
-            <RecordForm dateKey={key} isPast={!atToday(date)} records={records} dispatch={dispatch} />
+            {/* key가 바뀌면(날짜 이동) 새로 만들어져 입력 중이던 값이 초기화됨 */}
+            <RecordForm key={toDateParam(date)} dateKey={key} isPast={!atToday(date)} />
 
             <section className="grid grid-cols-1 gap-6 md:grid-cols-2">
                 <div className="rounded-[28px] border border-brand/10 bg-brand-soft/70 p-8">

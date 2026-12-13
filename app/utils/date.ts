@@ -1,4 +1,4 @@
-import { format, subDays, addDays, isToday, parse, isValid } from 'date-fns';
+import { format, subDays, addDays, isToday, isFuture, parse, isValid } from 'date-fns';
 import { type DateKey } from '@/app/types/record';
 import { ko } from 'date-fns/locale';
 
@@ -49,11 +49,11 @@ function toDateParam(date: Date) : string {
     return format(date, 'yyyy-MM-dd');
 }
 
-// URL의 ?date= 값을 Date로 (없거나 이상하면 오늘)
+// URL의 ?date= 값을 Date로 (없거나 이상하거나 미래 날짜면 오늘)
 function parseDateParam(value: string | string[] | undefined) : Date {
     if (typeof value !== 'string') return new Date();
     const date = parse(value, 'yyyy-MM-dd', new Date());
-    return isValid(date) ? date : new Date();
+    return isValid(date) && !isFuture(date) ? date : new Date();
 }
 
 export {

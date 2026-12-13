@@ -1,4 +1,4 @@
-import { type RecordYear, type DateKey, type DayEntry, type RecordType, type MoodId, EMPTY_DAY, RecordMonth } from '@/app/types/record';
+import { type RecordYear, type DateKey, type DayEntry, type RecordType, type MoodId, EMPTY_DAY } from '@/app/types/record';
 
 export type RecordAction =
     | { type: 'load';       records: RecordYear }

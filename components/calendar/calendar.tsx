@@ -58,13 +58,13 @@ function DayRecord({ records, selectedDate }: DayRecordProps) {
         </div>
     );
 }
-type Porps = {
+type CalendarProps = {
     records: RecordYear,
     month: Date,
     setMonth: Dispatch<SetStateAction<Date>>
 }
 
-export default function Calendar({records, month, setMonth}: Porps) {
+export default function Calendar({records, month, setMonth}: CalendarProps) {
     // 클릭해서 선택한 날
     const [selectedDate, setSelectedDate] = useState<Date | null>(null);
     // 달력 칸: 첫 주 일요일 ~ 마지막 주 토요일 (앞뒤 달 날짜 포함)

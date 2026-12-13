@@ -1,16 +1,15 @@
-import { Dispatch } from "react"
-// utils
-import { type RecordAction } from '@/app/utils/recordUtils'
+import { useRecordsContext } from "@/app/hook/recordsContext";
 // type
 import { RecordType, type DateKey } from '@/app/types/record';
 
 type Props = {
     items: RecordType[],
-    dispatch: Dispatch<RecordAction>,
     dateKey: DateKey,
 }
 
-export default function RecordList({ items, dispatch, dateKey } : Props) {
+export default function RecordList({ items, dateKey } : Props) {
+    const { dispatch } = useRecordsContext();
+
     function removeRecord(id: string) {
         dispatch({ type: 'removeItem', key: dateKey, id });
     }

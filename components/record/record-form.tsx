@@ -2,22 +2,22 @@
 
 import Select from "@/components/ui/select";
 import RecordList from "@/components/record/record-list";
-import { useState, Dispatch } from "react";
+import { useState } from "react";
 import { dateFormat } from "@/app/utils/date";
-import { type RecordYear, DateKey} from '@/app/types/record';
+import { type DateKey } from '@/app/types/record';
+import { useRecordsContext } from "@/app/hook/recordsContext";
 // utils
-import { type RecordAction } from '@/app/utils/recordUtils'
+import { getDay } from '@/app/utils/recordUtils'
 
 type Props = {
     dateKey: DateKey,
     isPast: boolean
-    records: RecordYear,
-    dispatch: Dispatch<RecordAction>
 }
 
-export default function RecordForm({ dateKey, isPast, records, dispatch } : Props) {
+export default function RecordForm({ dateKey, isPast } : Props) {
+    const { records, dispatch } = useRecordsContext();
     const [form, setForm] = useState({ title: '', category: '일상' });
-    const dayRecords = records[dateKey.y]?.[dateKey.m]?.[dateKey.d]?.items ?? [];
+    const dayRecords = getDay(records, dateKey).items;
 
     function addRecord() {
         if (form?.title.trim() !== '') {
@@ -89,7 +89,7 @@ export default function RecordForm({ dateKey, isPast, records, dispatch } : Prop
             }
             
             { /* 리스트 */}
-            <RecordList items={dayRecords} dispatch={dispatch} dateKey={dateKey} />
+            <RecordList items={dayRecords} dateKey={dateKey} />
         </section>
         </>
     )
